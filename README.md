@@ -6,8 +6,8 @@ Aplikasi ini dikembangkan sebagai bagian dari Tugas Praktik 2 mata kuliah Vue.js
 
 1.  **Clone repositori ini:**
     ```bash
-    git clone <URL_REPOSITORY_ANDA>
-    cd tugas2-vue-ut
+    git clone https://github.com/Dewan22blue-hawk/SITTA.git
+    cd SITTA
     ```
 2.  **Buka `index.html` di browser modern** (Chrome/Edge/Firefox). Tidak memerlukan server atau instalasi tambahan.
 
@@ -21,7 +21,7 @@ Struktur proyek ini telah diorganisir untuk memisahkan logika aplikasi, komponen
 ├── package-lock.json
 ├── package.json
 ├── postcss.config.js
-├── README.md                   # File ini
+├── README.md                   
 ├── README.snippet.md
 ├── tailwind.config.js
 ├── TESTING_SUGGESTIONS.md
@@ -70,11 +70,11 @@ Struktur proyek ini telah diorganisir untuk memisahkan logika aplikasi, komponen
         ├── helpers.js
         └── storage.js
 
-## Implementasi Sesuai Kriteria Tugas Praktik 2
+**Implementasi Sesuai Kriteria Tugas Praktik 2**
 
 Proyek ini telah memenuhi semua Indikator Capaian dan persyaratan soal Tugas Praktik 2, dengan detail sebagai berikut:
 
-### Indikator Capaian Hasil Belajar Mahasiswa
+**Indikator Capaian Hasil Belajar Mahasiswa**
 
 1.  **Mahasiswa dapat menerapkan sistem perorganisasian kode Javascript Framework Vue.js yang disepakati pada umumnya.**
     *   **Implementasi:** Proyek ini menggunakan struktur folder yang rapi dan modular (`components`, `pages`, `stores`, `composables`, `utils`, `schemas`) sesuai dengan rekomendasi praktik terbaik dalam pengembangan aplikasi Vue.js modern. Penggunaan Vue Router untuk navigasi dan Pinia untuk manajemen state global menunjukkan pemahaman yang baik tentang arsitektur aplikasi Vue.js.
@@ -95,9 +95,9 @@ Proyek ini telah memenuhi semua Indikator Capaian dan persyaratan soal Tugas Pra
 5.  **Mahasiswa mampu menerapkan fungsi watcher yang sesuai untuk menghasilkan output yang diharapkan.**
     *   **Implementasi:** Watchers digunakan untuk merespons perubahan data reaktif secara imperatif. Contohnya, watchers dapat diimplementasikan untuk menyimpan state filter ke `localStorage` atau untuk memicu efek samping tertentu ketika properti tertentu berubah. (Dalam proyek ini, persistensi data ke `localStorage` diimplementasikan melalui `watch` di Pinia stores, seperti di `src/stores/do.js` dan `src/stores/stock.js`).
 
-### Detail Implementasi Halaman Website
+**Detail Implementasi Halaman Website**
 
-#### 1. Halaman Stok Bahan Ajar (`StokPage.vue`)
+**1. Halaman Stok Bahan Ajar (`StokPage.vue`)**
 
 *   **Menampilkan Daftar Stok Bahan Ajar:** Data stok ditampilkan dalam format tabel yang informatif, mencakup kolom `Kode Mata Kuliah/Nama Mata Kuliah`, `Kategori Mata Kuliah`, `UT-Daerah`, `Lokasi Rak`, `Jumlah Stok Bahan Ajar`, `Jumlah Stok Safety Bahan Ajar`, `Status`, dan `Catatan`.
 *   **Fitur Edit Stok Data Bahan Ajar:** Terdapat modal `EditStockModal.vue` yang memungkinkan pengguna untuk mengedit detail stok bahan ajar yang sudah ada.
@@ -114,7 +114,7 @@ Proyek ini telah memenuhi semua Indikator Capaian dan persyaratan soal Tugas Pra
     *   `Kosong`: Ditampilkan dengan indikator 'bahaya' (misalnya, teks merah atau ikon bahaya) jika `stok = 0`.
 *   **Fitur Menambahkan Data Bahan Ajar Baru:** Formulir kecil (`AddStockModal.vue`) dengan validasi sederhana untuk setiap field data memungkinkan penambahan stok baru.
 
-#### 2. Halaman Tracking Delivery Order (DO) (`TrackingPage.vue`)
+**2. Halaman Tracking Delivery Order (DO) (`TrackingPage.vue`)**
 
 *   **Menampilkan Halaman Tracking Status Pengiriman DO:** Halaman ini menampilkan daftar Delivery Order yang sudah dibuat, lengkap dengan status pengiriman.
 *   **Fitur Menambahkan Input Delivery Order Baru:**
@@ -126,13 +126,13 @@ Proyek ini telah memenuhi semua Indikator Capaian dan persyaratan soal Tugas Pra
     *   **Total Harga:** Total harga diambil dari data objek paket yang dipilih.
     *   **Validasi Sederhana:** Formulir dilengkapi dengan validasi input sederhana untuk memastikan data yang dimasukkan valid.
 
-### Fitur Tambahan
+**Fitur Tambahan**
 
 *   **Dark Mode Toggle:** Memungkinkan pengguna untuk beralih antara tema terang dan gelap untuk kenyamanan visual.
 *   **Animated Transition-Group:** Digunakan untuk transisi yang halus saat elemen daftar ditambahkan, dihapus, atau diurutkan.
 *   **Toast Notification:** Memberikan umpan balik visual kepada pengguna untuk setiap aksi (misalnya, "Delivery Order berhasil dibuat!").
 *   **LocalStorage Persist:** Data stok dan DO disimpan secara lokal di browser menggunakan `localStorage` sehingga data tidak hilang saat halaman di-refresh atau browser ditutup.
 
-## Kesimpulan
+**Kesimpulan**
 
 Proyek ini secara komprehensif mengimplementasikan semua persyaratan Tugas Praktik 2, menunjukkan pemahaman dan penerapan yang kuat terhadap berbagai konsep Vue.js, termasuk organisasi kode, rendering data, kondisional, data binding (one-way dan two-way), computed properties, methods, dan watchers. Selain itu, fitur-fitur tambahan seperti filter, sorting, validasi form, dan persistensi data lokal telah ditambahkan untuk meningkatkan fungsionalitas dan pengalaman pengguna.
