@@ -1,0 +1,536 @@
+@import 'inter-ui/inter.css';
+@import 'remixicon/fonts/remixicon.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   Theme variables (single source)
+   ========================= */
+:root {
+  /* Primary (soft academic blue) */
+  --primary-700: #1f4f86;
+  --primary-500: #2b6cb0;
+  --primary-200: #bfe0f8;
+  --primary-100: #d7ecfb;
+  --primary-50: #eef6fb;
+
+  /* Neutral */
+  --bg: #ffffff;
+  --surface: #fbfcfe;
+  --muted: #6b7280; /* gray-500 */
+  --text: #0f1724; /* almost-black for best readability */
+  --subtle: #e6eef8;
+
+  /* Semantic */
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --blue: #2563eb;
+
+  /* layout / tokens */
+  --radius-lg: 12px;
+  --shadow-1: 0 1px 2px rgba(15, 23, 36, 0.04);
+  --shadow-2: 0 6px 18px rgba(15, 23, 36, 0.08);
+  --transition: 180ms cubic-bezier(0.2, 0.9, 0.3, 1);
+
+  /* typography */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --base-size: 16px;
+  --scale-xs: 0.875rem; /* 14px */
+  --scale-sm: 0.9375rem; /* 15px */
+  --scale-base: 1rem; /* 16px */
+  --scale-lg: 1.125rem; /* 18px */
+  --scale-xl: 1.25rem; /* 20px */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-strong: 600;
+}
+
+/* =========================
+   Base / Reset
+   ========================= */
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html,
+body,
+#app {
+  height: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  font-size: var(--base-size);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================
+   Container / layout utils
+   ========================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: 16px;
+  color: var(--text);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.col {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+/* spacing utilities (small set) */
+.s-2 {
+  padding: 4px;
+}
+.s-4 {
+  padding: 8px;
+}
+.s-8 {
+  padding: 16px;
+}
+.s-16 {
+  padding: 24px;
+}
+.m-4 {
+  margin: 8px;
+}
+.mb-8 {
+  margin-bottom: 16px;
+}
+
+/* =========================
+   Card / interactive base
+   ========================= */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  padding: 18px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2);
+}
+
+/* =========================
+   HERO
+   ========================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(43, 108, 176, 0.06), rgba(43, 108, 176, 0.02));
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  pointer-events: none;
+}
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 65ch;
+}
+.hero__title {
+  font-size: 1.875rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--primary-500);
+}
+.brand {
+  color: var(--primary-500);
+}
+.hero__lead {
+  margin-top: 8px;
+  color: rgba(15, 23, 36, 0.78);
+}
+
+/* =========================
+   KPI Grid & cards
+   ========================= */
+.kpi-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(1, 1fr);
+}
+@media (min-width: 768px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.kpi-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+}
+.kpi-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 1.25rem;
+}
+.kpi-body {
+}
+.kpi-title {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-top: 6px;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+.kpi-value--warn {
+  color: var(--warning);
+}
+.kpi-value--accent {
+  color: var(--success);
+}
+
+/* soft icon bg helpers */
+.bg-primary-soft {
+  background: linear-gradient(180deg, rgba(43, 108, 176, 0.1), rgba(43, 108, 176, 0.06));
+  color: var(--primary-500);
+}
+.bg-warning-soft {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.06));
+  color: var(--warning);
+}
+.bg-blue-soft {
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.08), rgba(37, 99, 235, 0.04));
+  color: var(--blue);
+}
+.bg-success-soft {
+  background: linear-gradient(180deg, rgba(22, 163, 74, 0.08), rgba(22, 163, 74, 0.04));
+  color: var(--success);
+}
+
+/* =========================
+   Charts grid
+   ========================= */
+.chart-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  margin-bottom: 32px;
+}
+@media (min-width: 1024px) {
+  .chart-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.chart-card__header {
+  border-bottom: 1px solid rgba(15, 23, 36, 0.04);
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+}
+.chart-card__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* =========================
+   Product card, form, buttons
+   ========================= */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  min-width: 220px;
+}
+.product-card .thumb {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--primary-50), var(--primary-100));
+}
+.product-card h3 {
+  margin: 0;
+  font-size: var(--scale-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text);
+}
+.product-card .meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* row-between helper */
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Buttons - use Tailwind where available, but provide CSS fallbacks for tokens used earlier */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.btn-primary {
+  background: linear-gradient(180deg, var(--primary-200), var(--primary-500));
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 10px rgba(43, 108, 176, 0.12);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(43, 108, 176, 0.14);
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--subtle);
+  color: var(--text);
+}
+
+/* Form */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6eef8;
+  background: #fff;
+  font-size: var(--scale-sm);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(43, 108, 176, 0.08);
+  border-color: var(--primary-500);
+}
+
+/* small helpers */
+.mb-16 {
+  margin-bottom: 64px;
+}
+.mb-12 {
+  margin-bottom: 48px;
+}
+.mb-8 {
+  margin-bottom: 32px;
+}
+
+/* =========================
+   Responsive product-grid
+   ========================= */
+@media (min-width: 768px) {
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+@media (min-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* =========================
+   Tailwind token fallbacks (if your Tailwind config doesn't define these)
+   - These prevent broken styles when project refers to tokens like bg-base-200 etc.
+   ========================= */
+.bg-base-200 {
+  background: #f8fafc;
+}
+.text-text-base {
+  color: var(--text);
+}
+.border-stroke {
+  border-color: #e7eef7;
+}
+
+/* =========================
+   Accessibility focus helper
+   ========================= */
+.focus-ring:focus {
+  box-shadow: 0 0 0 4px rgba(43, 108, 176, 0.12);
+  outline: none;
+  border-radius: 8px;
+}
+/* Modal specific */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60; /* above main content */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.48); /* soft dark */
+  padding: 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Dialog */
+.modal-dialog {
+  width: 100%;
+  max-width: 840px;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.2);
+  transform-origin: center;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* Modal header/title */
+.modal-header {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.modal-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.modal-title .code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-left: 6px;
+}
+
+/* Form grid */
+.form-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group--span {
+  grid-column: 1 / -1;
+}
+
+/* Labels / errors */
+.form-label {
+  font-size: 0 nine rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.field-error {
+  color: var(--danger);
+  font-size: 0 eight rem;
+  margin-top: 6px;
+}
+
+/* actions */
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--transition), transform var(--transition);
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(6px) scale(0.995);
+}
+/* ---- Modal card solid (override for BaseModal content) ---- */
+.modal-card-solid {
+  background: var(--surface); /* solid card color (not semi-transparent) */
+  color: var(--text);
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 880px;
+  width: 100%;
+  box-shadow: 0 12px 40px rgba(2, 6, 23, 0.2); /* stronger shadow to separate from overlay */
+  z-index: 70;
+  transform-origin: center;
+}
+
+/* ensure overlay color not too dark (tune as needed) */
+.modal-overlay {
+  background: rgba(2, 6, 23, 0.44); /* adjust: 0.44 gives darkening but not complete black */
+}
+
+/* ---- Input (solid white) ---- */
+.input {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff; /* solid white */
+  border: 1px solid #e6eef8; /* subtle border */
+  box-shadow: none;
+  font-size: 0.95rem;
+  transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 4px 14px rgba(43, 108, 176, 0.1);
+}
+
+/* field error & label (ensure legibility) */
+.form-label {
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.field-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
