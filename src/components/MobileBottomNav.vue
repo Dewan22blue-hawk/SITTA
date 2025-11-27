@@ -28,8 +28,8 @@
 import { shallowRef } from 'vue';
 
 const navigation = shallowRef([
-  { name: 'Dashboard', href: '/', iconClass: 'ri-dashboard-line' },
   { name: 'Stok', href: '/stok', iconClass: 'ri-box-3-line' },
-  { name: 'Tracking', href: '/tracking', iconClass: 'ri-truck-line' },
+  { name: 'Pesan', href: '/order', iconClass: 'ri-file-add-line' },
+  { name: 'Lacak', href: '/tracking', iconClass: 'ri-truck-line' },
 ]);
 </script>
